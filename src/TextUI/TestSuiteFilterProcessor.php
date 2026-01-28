@@ -33,6 +33,7 @@ final readonly class TestSuiteFilterProcessor
 
         if (!$configuration->hasFilter() &&
             !$configuration->hasGroups() &&
+            !$configuration->hasAllGroups() &&
             !$configuration->hasExcludeGroups() &&
             !$configuration->hasExcludeFilter() &&
             !$configuration->hasTestsCovering() &&
@@ -50,6 +51,12 @@ final readonly class TestSuiteFilterProcessor
         if ($configuration->hasGroups()) {
             $factory->addIncludeGroupFilter(
                 $configuration->groups(),
+            );
+        }
+
+        if ($configuration->hasAllGroups()) {
+            $factory->addAllGroupFilter(
+                $configuration->allGroups(),
             );
         }
 

@@ -52,6 +52,17 @@ final class Factory
     /**
      * @param list<non-empty-string> $groups
      */
+    public function addAllGroupFilter(array $groups): void
+    {
+        $this->filters[] = [
+            'className' => AllGroupFilterIterator::class,
+            'argument'  => $groups,
+        ];
+    }
+
+    /**
+     * @param list<non-empty-string> $groups
+     */
     public function addExcludeGroupFilter(array $groups): void
     {
         $this->filters[] = [

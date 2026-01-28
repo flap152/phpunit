@@ -778,6 +778,15 @@ final readonly class Merger
             $groups = $xmlConfiguration->groups()->include()->asArrayOfStrings();
         }
 
+        $allGroups = [];
+
+        if ($cliConfiguration->hasAllGroups()) {
+            $allGroups = $cliConfiguration->allGroups();
+        }
+//        elseif (!$ignoreTestSelectionInXmlConfiguration) {
+//            $allGroups = $xmlConfiguration->allGroups()->include()->asArrayOfStrings();
+//        }
+
         $excludeGroups = [];
 
         if ($cliConfiguration->hasExcludeGroups()) {
@@ -1083,6 +1092,7 @@ final readonly class Merger
             $cliConfiguration->debug(),
             $cliConfiguration->withTelemetry(),
             $xmlConfiguration->phpunit()->shortenArraysForExportThreshold(),
+            $allGroups,
         );
     }
 }

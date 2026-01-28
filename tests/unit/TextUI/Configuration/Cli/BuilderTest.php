@@ -743,6 +743,24 @@ final class BuilderTest extends TestCase
         $this->assertSame(['string', 'another-string'], $configuration->groups());
     }
 
+    #[TestDox('--allGroup string')]
+    public function testAllGroup(): void
+    {
+        $configuration = (new Builder)->fromParameters(['--all-groups', 'string']);
+
+        $this->assertTrue($configuration->hasAllGroups());
+        $this->assertSame(['string'], $configuration->allGroups());
+    }
+
+    #[TestDox('--allGroup string --allGroup another-string')]
+    public function testAllGroups(): void
+    {
+        $configuration = (new Builder)->fromParameters(['--all-groups', 'string', '--all-groups', 'another-string']);
+
+        $this->assertTrue($configuration->hasAllGroups());
+        $this->assertSame(['string', 'another-string'], $configuration->allGroups());
+    }
+
     public function testGroupMayNotBeConfigured(): void
     {
         $configuration = (new Builder)->fromParameters([]);
@@ -752,6 +770,17 @@ final class BuilderTest extends TestCase
         $this->expectException(Exception::class);
 
         $configuration->groups();
+    }
+
+    public function testAllGroupMayNotBeConfigured(): void
+    {
+        $configuration = (new Builder)->fromParameters([]);
+
+        $this->assertFalse($configuration->hasAllGroups());
+
+        $this->expectException(Exception::class);
+
+        $configuration->allGroups();
     }
 
     #[TestDox('--exclude-group string')]

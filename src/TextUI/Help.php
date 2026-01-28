@@ -176,6 +176,7 @@ final class Help
                 ['arg' => '--exclude-testsuite <name>', 'desc' => 'Exclude tests from the specified test suite(s)'],
                 ['arg' => '--list-groups', 'desc' => 'List available test groups'],
                 ['arg' => '--group <name>', 'desc' => 'Only run tests from the specified group(s)'],
+                ['arg' => '--all-groups <name>', 'desc' => 'Only run tests if included in all the specified group(s)'],
                 ['arg' => '--exclude-group <name>', 'desc' => 'Exclude tests from the specified group(s)'],
                 ['arg' => '--covers <name>', 'desc' => 'Only run tests that intend to cover <name>'],
                 ['arg' => '--uses <name>', 'desc' => 'Only run tests that intend to use <name>'],

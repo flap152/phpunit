@@ -27,6 +27,7 @@ Selection:
   --exclude-testsuite <name>           Exclude tests from the specified test suite(s)
   --list-groups                        List available test groups
   --group <name>                       Only run tests from the specified group(s)
+  --all-groups <name>                  Only run tests if included in all the specified group(s)
   --exclude-group <name>               Exclude tests from the specified group(s)
   --covers <name>                      Only run tests that intend to cover <name>
   --uses <name>                        Only run tests that intend to use <name>

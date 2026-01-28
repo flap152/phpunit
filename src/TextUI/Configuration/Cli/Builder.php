@@ -81,6 +81,7 @@ final class Builder
         'generate-configuration',
         'globals-backup',
         'group=',
+        'all-groups=',
         'covers=',
         'uses=',
         'requires-php-extension=',
@@ -274,6 +275,7 @@ final class Builder
         $generateConfiguration             = false;
         $migrateConfiguration              = false;
         $groups                            = null;
+        $allGroups                         = null;
         $testsCovering                     = null;
         $testsUsing                        = null;
         $testsRequiringPhpExtension        = null;
@@ -530,6 +532,17 @@ final class Builder
                     }
 
                     $groups[] = $option[1];
+
+                    $optionAllowedMultipleTimes = true;
+
+                    break;
+
+                case '--all-groups':
+                    if ($allGroups === null) {
+                        $allGroups = [];
+                    }
+
+                    $allGroups[] = $option[1];
 
                     $optionAllowedMultipleTimes = true;
 
@@ -1379,6 +1392,7 @@ final class Builder
             $debug,
             $withTelemetry,
             $extensions,
+            $allGroups,
         );
     }
 
